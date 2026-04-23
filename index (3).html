@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brandigade — B2B Lead Generation & SDR Agency</title>
+  <meta name="description" content="Brandigade books qualified sales meetings for B2B tech companies. Dedicated SDR teams running cold calls, email, and LinkedIn outreach — done for you.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ── Page-specific extras ── */
+    .services-inner-bg { background: var(--off-white); }
+
+    /* Feature strip */
+    .feature-strip {
+      display: flex;
+      gap: 0;
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .feature-strip-item {
+      flex: 1;
+      padding: 28px 24px;
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .feature-strip-item:last-child { border-right: none; }
+    .feature-strip-icon {
+      width: 40px; height: 40px;
+      background: var(--sky-pale);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .feature-strip-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: var(--fs-sm);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+    .feature-strip-desc {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Comparison table */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .compare-table th {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      padding: 18px 24px;
+      text-align: left;
+    }
+    .compare-table th:first-child { background: var(--off-white); color: var(--text-mid); }
+    .compare-table th:nth-child(2) { background: var(--navy); color: rgba(255,255,255,0.6); text-align: center; }
+    .compare-table th:nth-child(3) { background: var(--sky); color: var(--white); text-align: center; }
+    .compare-table th:nth-child(3) span { display: block; font-size: var(--fs-xs); font-weight: 500; opacity: 0.85; }
+    .compare-table td {
+      padding: 16px 24px;
+      font-size: var(--fs-sm);
+      border-top: 1px solid var(--border-light);
+    }
+    .compare-table td:first-child { color: var(--text-mid); font-weight: 500; background: var(--white); }
+    .compare-table td:nth-child(2) { text-align: center; color: var(--text-muted); background: rgba(10,37,64,0.02); }
+    .compare-table td:nth-child(3) { text-align: center; color: var(--sky); font-weight: 700; background: var(--sky-pale); }
+    .check { color: var(--sky); font-size: 16px; }
+    .cross { color: #d0d8e4; font-size: 16px; }
+
+    /* Video fallback gradient */
+    .hero-video-fallback {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 70% 50% at 60% 40%, rgba(26,140,255,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(10,37,64,0.3) 0%, transparent 55%),
+        linear-gradient(135deg, #061828 0%, #0d3058 100%);
+    }
+    /* Animated particles overlay */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(26,140,255,0.12);
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) scale(1); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Brand<span>igade</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="case-studies.html">Case Studies</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="contact.html" class="btn-nav-cta">Book a Free Call →</a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="case-studies.html">Case Studies</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-primary">Book a Free Call →</a>
+  </div>
+</nav>
+
+<!-- ── Hero with video background ── -->
+<section class="hero">
+  <!-- Video background — sales/business team footage from free sources -->
+  <div class="hero-video-wrap">
+    <!-- Pexels free video: business team, sales, office -->
+    <video autoplay muted loop playsinline poster="">
+      <source src="https://videos.pexels.com/video-files/3195440/3195440-uhd_2560_1440_25fps.mp4" type="video/mp4">
+    </video>
+  </div>
+  <!-- Animated particles (visible if video doesn't load) -->
+  <div class="hero-particles" id="particles"></div>
+  <!-- Dark overlay -->
+  <div class="hero-overlay"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="hero-dot"></span>
+        Now booking Q3 clients — limited spots available
+      </div>
+
+      <h1>
+        We Book the Meetings.<br>
+        <em>You Close the Deals.</em>
+      </h1>
+
+      <p class="hero-sub">
+        Brandigade deploys dedicated SDR teams that run your full outbound engine — cold calls, email sequences, and LinkedIn outreach — so your pipeline never runs dry.
+      </p>
+
+      <div class="hero-actions">
+        <a href="contact.html" class="btn btn-primary" style="font-size:1rem;padding:16px 34px;">
+          Book a Free Strategy Call →
+        </a>
+        <a href="case-studies.html" class="btn btn-outline" style="font-size:1rem;padding:16px 34px;">
+          See Our Results
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span data-target="200" data-suffix="+">0+</span></div>
+          <div class="hero-stat-label">Qualified leads delivered</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">$<span data-target="100" data-suffix="M+">0M+</span></div>
+          <div class="hero-stat-label">Pipeline added overall</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span data-target="60" data-suffix="%">0%</span></div>
+          <div class="hero-stat-label">Cheaper than in-house</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span data-target="48" data-suffix="h">0h</span></div>
+          <div class="hero-stat-label">SDR hours per week</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Trust bar ── -->
+<section class="trust-bar">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <span class="trust-bar-label">Trusted by</span>
+      <span class="trust-logo">Creaform</span>
+      <span class="trust-logo">PatientWing</span>
+      <span class="trust-logo">Crank Software</span>
+      <span class="trust-logo">Unboxx Technologies</span>
+      <span class="trust-logo">Logics Technology</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Feature strip ── -->
+<section class="section-sm" style="background:var(--white);border-bottom:1px solid var(--border-light);">
+  <div class="container">
+    <div class="feature-strip">
+      <div class="feature-strip-item">
+        <div class="feature-strip-icon">⚡</div>
+        <div>
+          <div class="feature-strip-title">Live in 48 hours</div>
+          <div class="feature-strip-desc">SDR onboarded and calling in two business days</div>
+        </div>
+      </div>
+      <div class="feature-strip-item">
+        <div class="feature-strip-icon">🎯</div>
+        <div>
+          <div class="feature-strip-title">Dedicated, not shared</div>
+          <div class="feature-strip-desc">Your SDR works exclusively on your account</div>
+        </div>
+      </div>
+      <div class="feature-strip-item">
+        <div class="feature-strip-icon">💰</div>
+        <div>
+          <div class="feature-strip-title">50–60% cost saving</div>
+          <div class="feature-strip-desc">Vs. hiring and managing an in-house team</div>
+        </div>
+      </div>
+      <div class="feature-strip-item">
+        <div class="feature-strip-icon">🌍</div>
+        <div>
+          <div class="feature-strip-title">NA &amp; EMEA coverage</div>
+          <div class="feature-strip-desc">Time-zone calibrated SDRs for both markets</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Services ── -->
+<section class="section services-section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.8fr;gap:64px;align-items:start;margin-bottom:60px;">
+      <div class="fade-up">
+        <div class="tag">What We Do</div>
+        <h2 class="section-title">Full-Stack Outbound,<br><span class="sky">Done For You</span></h2>
+      </div>
+      <div class="fade-up" style="padding-top:20px;">
+        <p class="section-sub" style="max-width:100%">We run every channel of your outbound motion simultaneously — cold calls, email sequences, LinkedIn campaigns — so your AEs focus on closing, not prospecting. One team. All channels. Real results.</p>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="card fade-up">
+        <div class="card-icon">📞</div>
+        <h3>Cold Calling</h3>
+        <p>60–80 dials per day. Script-driven, objection-handled, meeting-booked. Decision-makers reached — not voicemail boxes.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">✉️</div>
+        <h3>Email Outreach</h3>
+        <p>5–7 touch sequences, personalized at scale. Domain-warmed, DMARC-compliant, open-rate-obsessed.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">💼</div>
+        <h3>LinkedIn Outreach</h3>
+        <p>Targeted connection campaigns, personalized DMs, InMail sequences. Social selling that actually converts.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">🚀</div>
+        <h3>SDR-as-a-Service</h3>
+        <p>A dedicated rep on your account — 48 hours a week. All three channels. No headcount. No ramp time.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="services.html" class="btn btn-ghost">Explore all services →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Results ── -->
+<section class="section results-section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:52px;">
+      <div class="tag" style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.15);color:#7ec8ff;">Proven Performance</div>
+      <h2 class="section-title" style="color:var(--white);">Numbers That<br>Actually Matter</h2>
+    </div>
+    <div class="results-grid fade-in">
+      <div class="result-item">
+        <div class="result-num"><span data-target="200" data-suffix="+">0</span></div>
+        <div class="result-label">Qualified leads generated</div>
+      </div>
+      <div class="result-item">
+        <div class="result-num">$<span data-target="100" data-suffix="M+">0</span></div>
+        <div class="result-label">Added to client pipeline overall</div>
+      </div>
+      <div class="result-item">
+        <div class="result-num"><span data-target="3" data-suffix="x">0</span></div>
+        <div class="result-label">Pipeline multiplier average</div>
+      </div>
+      <div class="result-item">
+        <div class="result-num"><span data-target="48" data-suffix="h">0</span></div>
+        <div class="result-label">Dedicated SDR hours/week</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How It Works ── -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:60px;">
+      <div class="tag">The Process</div>
+      <h2 class="section-title">Pipeline in <span class="sky">3 Steps</span></h2>
+      <p class="section-sub">From onboarding to booked meetings — we move fast and handle the entire process.</p>
+    </div>
+    <div class="steps" style="border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;">
+      <div class="step fade-up">
+        <span class="step-num">01</span>
+        <h3>Strategy &amp; Setup</h3>
+        <p>We define your ICP, craft your messaging, build your prospect list, and configure your outbound tech stack — all in week one. No delays, no back-and-forth.</p>
+      </div>
+      <div class="step fade-up">
+        <span class="step-num">02</span>
+        <h3>Multi-Channel Outreach</h3>
+        <p>Cold calls, email sequences, and LinkedIn campaigns run simultaneously. Your prospects get hit across every touchpoint with consistent, compelling messaging.</p>
+      </div>
+      <div class="step fade-up">
+        <span class="step-num">03</span>
+        <h3>Meetings in Your Calendar</h3>
+        <p>Qualified, confirmed meetings booked directly with your AEs. You close. We fill the pipeline. Repeat every single month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Comparison ── -->
+<section class="section" style="background:var(--sky-subtle);">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:52px;">
+      <div class="tag">Why Brandigade</div>
+      <h2 class="section-title">The Smarter Way<br>to Build Pipeline</h2>
+      <p class="section-sub">Stop burning budget on slow in-house hiring. Get results in days, not quarters.</p>
+    </div>
+    <div class="fade-in" style="max-width:760px;margin:0 auto;">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>In-House SDR</th>
+            <th>Brandigade<span>SDR-as-a-Service</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Time to first call</td>
+            <td>8–12 weeks</td>
+            <td class="check">48 hours ✓</td>
+          </tr>
+          <tr>
+            <td>Monthly cost</td>
+            <td>$6,000–$9,000+</td>
+            <td class="check">50–60% less ✓</td>
+          </tr>
+          <tr>
+            <td>Dedicated to your account</td>
+            <td class="cross">Sometimes ✗</td>
+            <td class="check">Always ✓</td>
+          </tr>
+          <tr>
+            <td>Multi-channel execution</td>
+            <td class="cross">Rarely ✗</td>
+            <td class="check">All three channels ✓</td>
+          </tr>
+          <tr>
+            <td>No recruiting overhead</td>
+            <td class="cross">✗</td>
+            <td class="check">✓</td>
+          </tr>
+          <tr>
+            <td>Weekly performance reports</td>
+            <td class="cross">Rarely ✗</td>
+            <td class="check">Every week ✓</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── Testimonials ── -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:56px;">
+      <div class="tag">Client Stories</div>
+      <h2 class="section-title">What Our Clients Say</h2>
+      <p class="section-sub">Real feedback from real clients who stopped guessing and started booking.</p>
+    </div>
+    <div class="grid-3">
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Brandigade booked 14 qualified meetings in our first month. Their SDRs know how to handle objections and get the right people on the phone. Worth every penny."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MK</div>
+          <div>
+            <div class="testimonial-name">Michael K.</div>
+            <div class="testimonial-role">VP Sales, SaaS Platform</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"We tried building an in-house SDR team. It was expensive and slow. Brandigade had us generating pipeline in week two. The cost difference is staggering."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SR</div>
+          <div>
+            <div class="testimonial-name">Sarah R.</div>
+            <div class="testimonial-role">CEO, B2B Tech Startup</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Their LinkedIn outreach is genuinely different — actual personalization that gets replies. We closed a $40K deal from a cold DM. That doesn't happen by accident."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">TL</div>
+          <div>
+            <div class="testimonial-name">Tom L.</div>
+            <div class="testimonial-role">Head of Growth, MSP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ROI Calculator ── -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:start;">
+      <div class="fade-up">
+        <div class="tag">ROI Calculator</div>
+        <h2 class="section-title">What Could Brandigade<br><span class="sky">Return for You?</span></h2>
+        <p class="section-sub" style="margin-bottom:28px;">Adjust the inputs based on your business. See your projected pipeline, revenue, and cost savings in real time.</p>
+        <div style="background:var(--sky-subtle);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-top:8px;">
+          <div style="font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:16px;">How we calculate</div>
+          <ul style="display:flex;flex-direction:column;gap:10px;">
+            <li style="display:flex;gap:10px;font-size:var(--fs-sm);color:var(--text-light);align-items:flex-start;">
+              <span style="color:var(--sky);font-weight:700;flex-shrink:0;">→</span>
+              Meetings booked × your average deal size × your close rate
+            </li>
+            <li style="display:flex;gap:10px;font-size:var(--fs-sm);color:var(--text-light);align-items:flex-start;">
+              <span style="color:var(--sky);font-weight:700;flex-shrink:0;">→</span>
+              Pipeline value minus your Brandigade investment
+            </li>
+            <li style="display:flex;gap:10px;font-size:var(--fs-sm);color:var(--text-light);align-items:flex-start;">
+              <span style="color:var(--sky);font-weight:700;flex-shrink:0;">→</span>
+              Cost savings vs. hiring an in-house SDR at $7,500/month average
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Calculator card -->
+      <div class="fade-up" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-md);">
+        <div style="display:flex;flex-direction:column;gap:22px;margin-bottom:28px;">
+
+          <!-- Monthly investment -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-mid);">Your monthly investment</label>
+              <span id="investLabel" style="font-family:'Playfair Display',serif;font-size:var(--fs-xl);font-weight:900;color:var(--navy);">$3,000</span>
+            </div>
+            <input type="range" id="investSlider" min="1500" max="8000" step="250" value="3000"
+              style="width:100%;accent-color:var(--sky);cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--text-muted);margin-top:4px;">
+              <span>$1,500</span><span>$8,000/mo</span>
+            </div>
+          </div>
+
+          <!-- Avg deal size -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-mid);">Average deal size (ACV)</label>
+              <span id="dealLabel" style="font-family:'Playfair Display',serif;font-size:var(--fs-xl);font-weight:900;color:var(--navy);">$25,000</span>
+            </div>
+            <input type="range" id="dealSlider" min="5000" max="150000" step="5000" value="25000"
+              style="width:100%;accent-color:var(--sky);cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--text-muted);margin-top:4px;">
+              <span>$5K</span><span>$150K</span>
+            </div>
+          </div>
+
+          <!-- Close rate -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-mid);">Your sales close rate</label>
+              <span id="closeLabel" style="font-family:'Playfair Display',serif;font-size:var(--fs-xl);font-weight:900;color:var(--navy);">20%</span>
+            </div>
+            <input type="range" id="closeSlider" min="5" max="60" step="5" value="20"
+              style="width:100%;accent-color:var(--sky);cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--text-muted);margin-top:4px;">
+              <span>5%</span><span>60%</span>
+            </div>
+          </div>
+
+          <!-- Sales cycle -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <label style="font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-mid);">Average sales cycle</label>
+              <span id="cycleLabel" style="font-family:'Playfair Display',serif;font-size:var(--fs-xl);font-weight:900;color:var(--navy);">3 months</span>
+            </div>
+            <input type="range" id="cycleSlider" min="1" max="12" step="1" value="3"
+              style="width:100%;accent-color:var(--sky);cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--text-muted);margin-top:4px;">
+              <span>1 month</span><span>12 months</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Results -->
+        <div style="background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:var(--radius-lg);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:1px;overflow:hidden;position:relative;">
+          <div style="background:rgba(255,255,255,0.04);padding:20px 20px 20px 0;border-right:1px solid rgba(255,255,255,0.1);">
+            <div style="font-size:var(--fs-xs);color:rgba(255,255,255,0.5);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Monthly pipeline added</div>
+            <div id="roiPipeline" style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#fff;line-height:1;">$250,000</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.04);padding:20px 0 20px 20px;">
+            <div style="font-size:var(--fs-xs);color:rgba(255,255,255,0.5);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Projected revenue (cycle)</div>
+            <div id="roiRevenue" style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#7ec8ff;line-height:1;">$50,000</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);padding:20px 20px 0 0;border-right:1px solid rgba(255,255,255,0.1);border-top:1px solid rgba(255,255,255,0.08);">
+            <div style="font-size:var(--fs-xs);color:rgba(255,255,255,0.5);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">ROI on investment</div>
+            <div id="roiPercent" style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#7ec8ff;line-height:1;">1,567%</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);padding:20px 0 0 20px;border-top:1px solid rgba(255,255,255,0.08);">
+            <div style="font-size:var(--fs-xs);color:rgba(255,255,255,0.5);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;">Monthly savings vs. in-house</div>
+            <div id="roiSavings" style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#fff;line-height:1;">$4,500</div>
+          </div>
+        </div>
+
+        <p style="font-size:var(--fs-xs);color:var(--text-muted);margin-top:14px;line-height:1.6;">
+          * Based on Brandigade's average of 10–14 qualified meetings/month. Pipeline = meetings × deal size. Revenue = pipeline × close rate. Savings = $7,500 in-house SDR cost minus your investment.
+        </p>
+        <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px;font-size:var(--fs-base);padding:15px;">
+          Get These Numbers for Real →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section cta-section">
+  <div class="container">
+    <div class="tag" style="background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18);color:#7ec8ff;margin:0 auto 24px;">Get Started Today</div>
+    <h2 class="section-title" style="color:var(--white);">Your Pipeline<br>Won't Fill Itself.</h2>
+    <p>Book a free 30-minute strategy call. We'll show you exactly how many meetings we can book for your business — no fluff, no obligation.</p>
+    <div class="cta-buttons">
+      <a href="contact.html" class="btn btn-primary" style="font-size:1rem;padding:16px 34px;">Book Your Free Strategy Call →</a>
+      <a href="case-studies.html" class="btn btn-outline" style="font-size:1rem;padding:16px 34px;">View Case Studies</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="color:var(--white);">Brand<span style="color:rgba(255,255,255,0.55);">igade</span></a>
+        <p>B2B lead generation agency delivering qualified pipeline for tech companies across North America and EMEA.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Cold Calling</a></li>
+          <li><a href="services.html">Email Outreach</a></li>
+          <li><a href="services.html">LinkedIn Outreach</a></li>
+          <li><a href="services.html">SDR-as-a-Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html">Book a Call</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="contact.html">Opt-Out / STOP</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Brandigade. All rights reserved.</p>
+      <p class="footer-sms">
+        <strong>SMS Disclosure:</strong> By providing your phone number, you consent to receive SMS messages from Brandigade regarding updates, reminders, and promotional content. Message and data rates may apply. Message frequency may vary. Reply <strong>STOP</strong> to opt out. Reply <strong>HELP</strong> for assistance.
+        <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms &amp; Conditions</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // ── ROI Calculator ──────────────────────────────────────
+  (function() {
+    const AVG_MEETINGS = 12; // Brandigade average meetings/month
+    const INHOUSE_COST = 7500; // avg in-house SDR monthly cost
+
+    const fmt = (n) => n >= 1000000
+      ? '$' + (n/1000000).toFixed(1) + 'M'
+      : n >= 1000 ? '$' + Math.round(n/1000) + 'K'
+      : '$' + Math.round(n).toLocaleString();
+
+    function calc() {
+      const invest = +document.getElementById('investSlider').value;
+      const deal   = +document.getElementById('dealSlider').value;
+      const close  = +document.getElementById('closeSlider').value / 100;
+      const cycle  = +document.getElementById('cycleSlider').value;
+
+      document.getElementById('investLabel').textContent = fmt(invest).replace('K','K').replace('$','$');
+      document.getElementById('dealLabel').textContent   = fmt(deal);
+      document.getElementById('closeLabel').textContent  = Math.round(close*100) + '%';
+      document.getElementById('cycleLabel').textContent  = cycle + (cycle===1?' month':' months');
+
+      // Correct label format for invest
+      document.getElementById('investLabel').textContent = '$' + invest.toLocaleString();
+      document.getElementById('dealLabel').textContent   = '$' + deal.toLocaleString();
+
+      const pipeline = AVG_MEETINGS * deal;
+      const revenue  = pipeline * close; // revenue per sales cycle
+      const roi      = ((revenue - invest * cycle) / (invest * cycle)) * 100;
+      const savings  = INHOUSE_COST - invest;
+
+      document.getElementById('roiPipeline').textContent = fmt(pipeline) + '/mo';
+      document.getElementById('roiRevenue').textContent  = fmt(revenue);
+      document.getElementById('roiPercent').textContent  = (roi > 0 ? '+' : '') + Math.round(roi) + '%';
+      document.getElementById('roiSavings').textContent  = savings > 0 ? '+' + fmt(savings) + '/mo' : 'Custom plan';
+    }
+
+    ['investSlider','dealSlider','closeSlider','cycleSlider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calc);
+    });
+    calc();
+  })();
+
+  // Floating particles for hero
+  (function() {
+    const container = document.getElementById('particles');
+    if (!container) return;
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 80 + 20;
+      p.style.cssText = `
+        width:${size}px;height:${size}px;
+        left:${Math.random() * 100}%;
+        animation-duration:${Math.random() * 20 + 12}s;
+        animation-delay:${Math.random() * -20}s;
+        opacity:${Math.random() * 0.4 + 0.05};
+      `;
+      container.appendChild(p);
+    }
+  })();
+</script>
+</body>
+</html>
